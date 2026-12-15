@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecruitFlow - C2C Recruitment Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>RecruitFlow</h1>
+  <p>C2C Recruitment Management System &middot; demo UI. Job posts are <strong>sample data</strong>, not live LinkedIn data.
+     E-mails are <strong>simulated</strong>, never sent.</p>
+</header>
+
+<nav id="tabs">
+  <button data-tab="candidates" class="active">Candidates</button>
+  <button data-tab="jobs">Jobs</button>
+  <button data-tab="filter">Relevant C2C</button>
+  <button data-tab="recruiter">Recruiter Extractor</button>
+  <button data-tab="outreach">Outreach</button>
+</nav>
+
+<div id="message" role="status" hidden></div>
+
+<main>
+  <!-- Candidates -->
+  <section id="candidates" class="panel active">
+    <h2>Candidates</h2>
+    <form id="candidate-form" class="grid">
+      <label>Full name <input name="fullName" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Primary role <input name="primaryRole" required placeholder="Java Developer"></label>
+      <label>Years of experience <input name="yearsOfExperience" type="number" min="0" max="50" required></label>
+      <label>Skills (comma separated) <input name="skills" placeholder="Java, Spring Boot, MySQL"></label>
+      <label>Location <input name="currentLocation" placeholder="Dallas, TX"></label>
+      <label>Work authorization <input name="workAuthorization" placeholder="H1B"></label>
+      <label>Phone <input name="phone"></label>
+      <div class="actions"><button type="submit">Add candidate</button></div>
+    </form>
+    <table id="candidate-table"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Exp</th><th>Skills</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <!-- Jobs -->
+  <section id="jobs" class="panel">
+    <h2>Job posts</h2>
+    <details>
+      <summary>Import job posts from JSON (array)</summary>
+      <p class="hint">Paste a JSON array or choose a file such as <code>src/main/resources/sample-data/jobs.json</code>.
+         Invalid posts and duplicates are skipped and reported.</p>
+      <input type="file" id="import-file" accept=".json,application/json">
+      <textarea id="import-text" rows="6" placeholder='[ { "activityId": "...", "postUrl": "https://...", "title": "...", "location": "...", "description": "...", "postedHoursAgo": 2 } ]'></textarea>
+      <button id="import-button" type="button">Import</button>
+      <pre id="import-result" hidden></pre>
+    </details>
+    <p><button id="stats-button" type="button" class="secondary">Show statistics</button></p>
+    <pre id="stats-result" hidden></pre>
+    <table id="job-table"><thead><tr><th>ID</th><th>Title</th><th>Location</th><th>Posted</th><th>Recruiter</th><th>Email</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <!-- Filter -->
+  <section id="filter" class="panel">
+    <h2>Find relevant C2C opportunities</h2>
+    <p class="hint">Rules: C2C wording, US location, posted inside the time window, and none of the excluded keywords
+       (W2, bench, sales, full-time). &quot;no W2&quot; is allowed.</p>
+    <form id="filter-form" class="grid">
+      <label>Role (words must be in the title) <input name="role" placeholder="java developer"></label>
+      <label>Extra location (state or city) <input name="location" placeholder="TX"></label>
+      <label>Hours back <input name="hours" type="number" min="1" max="720" placeholder="24"></label>
+      <div class="actions"><button type="submit">Search</button></div>
+    </form>
+    <p id="filter-summary" class="hint"></p>
+    <table id="filter-table"><thead><tr><th>Title</th><th>Location</th><th>Posted</th><th>Recruiter</th><th>Email</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <!-- Recruiter extractor -->
+  <section id="recruiter" class="panel">
+    <h2>Recruiter extractor</h2>
+    <p class="hint">Paste any job description. Name, company, e-mails and LinkedIn URLs are found with Java regex.</p>
+    <textarea id="extract-text" rows="8" placeholder="Recruiter: John Carter&#10;Company: Nexa Tech Solutions Inc.&#10;Email: john.carter@example.com"></textarea>
+    <button id="extract-button" type="button">Extract</button>
+    <pre id="extract-result" hidden></pre>
+  </section>
+
+  <!-- Outreach -->
+  <section id="outreach" class="panel">
+    <h2>Outreach e-mail</h2>
+    <form id="outreach-form" class="grid">
+      <label>Candidate <select name="candidateId" id="outreach-candidate"></select></label>
+      <label>Job <select name="jobId" id="outreach-job"></select></label>
+      <label>Template
+        <select name="templateType"><option value="INTRODUCTION">INTRODUCTION</option><option value="FOLLOW_UP">FOLLOW_UP</option></select>
+      </label>
+      <div class="actions">
+        <button type="button" id="draft-button">Preview draft</button>
+        <button type="button" id="send-button" class="secondary">Simulate send</button>
+      </div>
+    </form>
+    <pre id="draft-result" hidden></pre>
+    <h3>Simulated outreach log</h3>
+    <table id="log-table"><thead><tr><th>ID</th><th>To</th><th>Subject</th><th>Status</th><th>Time</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

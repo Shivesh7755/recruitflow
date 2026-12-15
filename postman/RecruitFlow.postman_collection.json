@@ -1,0 +1,957 @@
+{
+  "info": {
+    "name": "RecruitFlow API",
+    "description": "Postman collection for RecruitFlow. Start the app first (default http://localhost:8080). IDs in the examples assume a fresh database seeded with --recruitflow.seed.enabled=true.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Candidates",
+      "item": [
+        {
+          "name": "Create candidate (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Priya Sharma\",\n  \"email\": \"priya.demo@example.com\",\n  \"phone\": \"+1-555-0199\",\n  \"primaryRole\": \"Java Developer\",\n  \"yearsOfExperience\": 6,\n  \"workAuthorization\": \"H1B\",\n  \"currentLocation\": \"Dallas, TX\",\n  \"skills\": [\n    \"Java\",\n    \"Spring Boot\",\n    \"MySQL\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get candidate 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update candidate 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Priya Sharma\",\n  \"email\": \"priya.sharma@example.com\",\n  \"phone\": \"+1-555-0199\",\n  \"primaryRole\": \"Java Developer\",\n  \"yearsOfExperience\": 7,\n  \"workAuthorization\": \"H1B\",\n  \"currentLocation\": \"Dallas, TX\",\n  \"skills\": [\n    \"Java\",\n    \"Spring Boot\",\n    \"MySQL\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete candidate (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates",
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERROR: invalid input (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"\",\n  \"email\": \"bad\",\n  \"primaryRole\": \"QA\",\n  \"yearsOfExperience\": -1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: duplicate email (409) - send Create twice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Priya Sharma\",\n  \"email\": \"priya.demo@example.com\",\n  \"phone\": \"+1-555-0199\",\n  \"primaryRole\": \"Java Developer\",\n  \"yearsOfExperience\": 6,\n  \"workAuthorization\": \"H1B\",\n  \"currentLocation\": \"Dallas, TX\",\n  \"skills\": [\n    \"Java\",\n    \"Spring Boot\",\n    \"MySQL\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: missing candidate (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates",
+                "9999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Jobs",
+      "item": [
+        {
+          "name": "Create job (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityId\": \"DEMO-9001\",\n  \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9001\",\n  \"title\": \"Java Developer (C2C)\",\n  \"location\": \"Plano, TX\",\n  \"postedHoursAgo\": 1,\n  \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get job 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update job 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityId\": \"SAMPLE-7001\",\n  \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7001\",\n  \"title\": \"Java Spring Boot Developer (C2C) - updated\",\n  \"location\": \"Dallas, TX\",\n  \"description\": \"Updated description. Email: john.carter@nexatech-demo.com\",\n  \"postedHoursAgo\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete job (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/8",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "8"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Import JSON (valid + duplicate + invalid)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/import",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "import"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"activityId\": \"DEMO-9001\",\n    \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9001\",\n    \"title\": \"Java Developer (C2C)\",\n    \"location\": \"Plano, TX\",\n    \"postedHoursAgo\": 1,\n    \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\"\n  },\n  {\n    \"activityId\": \"DEMO-9001\",\n    \"postUrl\": \"https://www.linkedin.com/feed/update/other\",\n    \"title\": \"Duplicate of the first post (same activityId)\",\n    \"location\": \"Plano, TX\",\n    \"postedHoursAgo\": 1,\n    \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\"\n  },\n  {\n    \"activityId\": \"DEMO-9002\",\n    \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9002\",\n    \"title\": \"\",\n    \"location\": \"Dallas, TX\",\n    \"description\": \"invalid: empty title\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns counts for imported, duplicatesSkipped and invalidSkipped."
+          }
+        },
+        {
+          "name": "Duplicate check (nothing saved)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/duplicate-check",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "duplicate-check"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"activityId\": \"DEMO-9001\",\n    \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9001\",\n    \"title\": \"Java Developer (C2C)\",\n    \"location\": \"Plano, TX\",\n    \"postedHoursAgo\": 1,\n    \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\"\n  },\n  {\n    \"activityId\": \"DEMO-9001\",\n    \"postUrl\": \"https://www.linkedin.com/feed/update/other\",\n    \"title\": \"Duplicate of the first post (same activityId)\",\n    \"location\": \"Plano, TX\",\n    \"postedHoursAgo\": 1,\n    \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\"\n  },\n  {\n    \"activityId\": \"DEMO-9002\",\n    \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9002\",\n    \"title\": \"\",\n    \"location\": \"Dallas, TX\",\n    \"description\": \"invalid: empty title\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Job statistics (grouping)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "stats"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERROR: duplicate job (409) - send Create twice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityId\": \"DEMO-9001\",\n  \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9001\",\n  \"title\": \"Java Developer (C2C)\",\n  \"location\": \"Plano, TX\",\n  \"postedHoursAgo\": 1,\n  \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: invalid job (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityId\": \"\",\n  \"postUrl\": \"ftp://x\",\n  \"title\": \"\",\n  \"location\": \"\",\n  \"description\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: unknown field (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityId\": \"DEMO-9001\",\n  \"postUrl\": \"https://www.linkedin.com/feed/update/urn:li:activity:DEMO-9001\",\n  \"title\": \"Java Developer (C2C)\",\n  \"location\": \"Plano, TX\",\n  \"postedHoursAgo\": 1,\n  \"description\": \"C2C role.\\nRecruiter: Tom Baker\\nCompany: Lonestar Systems LLC\\nEmail: tom.baker@lonestar-demo.com\\n(Demo post.)\",\n  \"postedat\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: missing job (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "9999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Filtering",
+      "item": [
+        {
+          "name": "Relevant C2C jobs (last 24h, US)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/filter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Role = java developer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/filter?role=java developer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "java developer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Role = java, location = TX",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/filter?role=java&location=TX",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "java"
+                },
+                {
+                  "key": "location",
+                  "value": "TX"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Last 72 hours",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/filter?hours=72",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "hours",
+                  "value": "72"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERROR: hours out of range (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/filter?hours=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "hours",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Recruiter extraction",
+      "item": [
+        {
+          "name": "Extract from stored job 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/jobs/1/recruiter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "1",
+                "recruiter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Extract from pasted text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recruiters/extract",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recruiters",
+                "extract"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Hi all,\\nRecruiter: Sara Lee\\nCompany: Bluepeak Consulting LLC\\nsara.lee@bluepeak-demo.com\\nhttps://www.linkedin.com/in/sara-lee-demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: blank text (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recruiters/extract",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recruiters",
+                "extract"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \" \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Outreach (simulated)",
+      "item": [
+        {
+          "name": "Draft e-mail (candidate 1, job 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/draft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "draft"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": 1,\n  \"jobId\": 1,\n  \"templateType\": \"INTRODUCTION\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Draft follow-up e-mail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/draft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "draft"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": 1,\n  \"jobId\": 1,\n  \"templateType\": \"FOLLOW_UP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Simulate send (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": 1,\n  \"jobId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Outreach log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/log",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "log"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERROR: send again (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": 1,\n  \"jobId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: job without recruiter e-mail (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/draft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "draft"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": 1,\n  \"jobId\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR: unknown template (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/outreach/draft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "outreach",
+                "draft"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"candidateId\": 1,\n  \"jobId\": 1,\n  \"templateType\": \"SPAM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

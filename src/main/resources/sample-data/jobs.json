@@ -1,0 +1,106 @@
+[
+  {
+    "activityId": "SAMPLE-7001",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7001",
+    "title": "Java Spring Boot Developer (C2C)",
+    "location": "Dallas, TX",
+    "description": "Hiring: Java Spring Boot Developer on C2C. Hybrid, Dallas, TX.\nSkills: Java 17, Spring Boot, REST APIs, MySQL, JUnit.\nRecruiter: John Carter\nCompany: Nexa Tech Solutions Inc.\nEmail: john.carter@nexatech-demo.com\nLinkedIn: https://www.linkedin.com/in/john-carter-demo/\n(SAMPLE post for demonstration only - not live LinkedIn data.)",
+    "postedHoursAgo": 3
+  },
+  {
+    "activityId": "SAMPLE-7002",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7002",
+    "title": "Senior Java Full Stack Developer - Corp to Corp",
+    "location": "Remote (USA)",
+    "description": "Urgent requirement. Corp to Corp only, fully remote within the USA.\nSkills: Java, Spring Boot, React, AWS.\nContact: Sara Lee\nCompany: Bluepeak Consulting LLC\nReach me at sara.lee@bluepeak-demo.com or hr@bluepeak-demo.com\nhttps://www.linkedin.com/in/sara-lee-demo\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 6
+  },
+  {
+    "activityId": "SAMPLE-7003",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7003",
+    "title": "Java Microservices Engineer - W2 Only",
+    "location": "Atlanta, GA",
+    "description": "Java Microservices Engineer. W2 only, no C2C vendors... (C2C not accepted).\nRecruiter: Priya Nair\nEmail: priya.nair@stackbridge-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 4
+  },
+  {
+    "activityId": "SAMPLE-7004",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7004",
+    "title": "Java Developer",
+    "location": "Houston, TX",
+    "description": "Open to C2C for the first 6 months, then Full-Time conversion.\nRecruiter: Omar Haddad\nEmail: omar.haddad@gulfcoast-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 7
+  },
+  {
+    "activityId": "SAMPLE-7005",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7005",
+    "title": "Bench Sales Executive - Java Consultants C2C",
+    "location": "Edison, NJ",
+    "description": "We are looking for a bench sales executive to market our Java consultants on C2C.\nEmail: hr@marketlink-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 5
+  },
+  {
+    "activityId": "SAMPLE-7006",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7006",
+    "title": "Python Data Engineer (C2C)",
+    "location": "Austin, TX",
+    "description": "Python, Airflow, Snowflake. C2C accepted.\nRecruiter: Linda Park\nEmail: linda.park@datavista-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 2
+  },
+  {
+    "activityId": "SAMPLE-7007",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7007",
+    "title": "Java Developer (C2C)",
+    "location": "London, United Kingdom",
+    "description": "Java Developer, C2C, London.\nRecruiter: Oliver Grant\nEmail: oliver.grant@thamesit-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 2
+  },
+  {
+    "activityId": "SAMPLE-7008",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7008",
+    "title": "Java Backend Developer (C2C)",
+    "location": "Charlotte, NC",
+    "description": "Java backend role on C2C. Posted two days ago.\nRecruiter: Aisha Khan\nEmail: aisha.khan@carolinatech-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 50
+  },
+  {
+    "activityId": "SAMPLE-7001",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7001-repost",
+    "title": "Java Spring Boot Developer (C2C) - Repost",
+    "location": "Dallas, TX",
+    "description": "Reposted: Java Spring Boot Developer on C2C, Dallas, TX. Same activity ID as the first post.\nEmail: john.carter@nexatech-demo.com\n(SAMPLE duplicate for demonstration only.)",
+    "postedHoursAgo": 2
+  },
+  {
+    "activityId": "SAMPLE-7010",
+    "postUrl": "http://linkedin.com/feed/update/urn:li:activity:SAMPLE-7002/?utm_source=share&utm_medium=member_desktop",
+    "title": "Senior Java Full Stack Developer - Corp to Corp",
+    "location": "Remote (USA)",
+    "description": "Shared again with tracking parameters. Corp to Corp only, remote USA.\nEmail: sara.lee@bluepeak-demo.com\n(SAMPLE duplicate-URL post for demonstration only.)",
+    "postedHoursAgo": 5
+  },
+  {
+    "activityId": "SAMPLE-7011",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7011",
+    "title": "Java Developer (C2C only)",
+    "location": "Chicago, IL",
+    "description": "Java Developer needed. C2C only, no W2, no bench candidates please.\nSkills: Java, Spring, Kafka, PostgreSQL.\nPlease send resumes.\n\nBest Regards,\nDavid Miller\nAcme Staffing LLC\ndavid.miller@acmestaffing-demo.com\n(SAMPLE post for demonstration only.)",
+    "postedHoursAgo": 20
+  },
+  {
+    "activityId": "SAMPLE-7012",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7012",
+    "title": "Sr. Java AWS Developer - Corp-to-Corp",
+    "location": "Atlanta, GA",
+    "description": "Hi all, my name is Maria Gomez and I am hiring a Sr. Java AWS Developer on Corp-to-Corp.\nWe at Skyline Cloud Technologies have a long-term project.\nDM me on LinkedIn: https://www.linkedin.com/in/maria-gomez-demo/\n(SAMPLE post for demonstration only. No e-mail address on purpose.)",
+    "postedHoursAgo": 12
+  },
+  {
+    "activityId": "SAMPLE-7013",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:SAMPLE-7013",
+    "title": "",
+    "location": "Dallas, TX",
+    "description": "This sample post has an empty title on purpose so the import reports it as invalid.",
+    "postedHoursAgo": 1
+  }
+]

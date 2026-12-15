@@ -1,0 +1,51 @@
+[
+  {
+    "fullName": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "phone": "+1-555-0101",
+    "primaryRole": "Java Developer",
+    "yearsOfExperience": 6,
+    "workAuthorization": "H1B",
+    "currentLocation": "Dallas, TX",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "Hibernate",
+      "MySQL",
+      "REST APIs",
+      "JUnit"
+    ]
+  },
+  {
+    "fullName": "Rahul Verma",
+    "email": "rahul.verma@example.com",
+    "phone": "+1-555-0102",
+    "primaryRole": "Senior Java Full Stack Developer",
+    "yearsOfExperience": 9,
+    "workAuthorization": "Green Card",
+    "currentLocation": "Chicago, IL",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "AWS",
+      "Kafka",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "fullName": "Emily Johnson",
+    "email": "emily.johnson@example.com",
+    "phone": "+1-555-0103",
+    "primaryRole": "Python Data Engineer",
+    "yearsOfExperience": 5,
+    "workAuthorization": "US Citizen",
+    "currentLocation": "Austin, TX",
+    "skills": [
+      "Python",
+      "Airflow",
+      "Snowflake",
+      "SQL"
+    ]
+  }
+]
